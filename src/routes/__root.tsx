@@ -3,13 +3,25 @@ import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { Header } from '../components/Header';
 import { InteractiveTerminal } from '../components/InteractiveTerminal';
+import { MatrixBackground } from '../components/MatrixBackground';
+import { FloatingTerminalButton } from '../components/FloatingTerminalButton';
+import { LanguageProvider, useLanguage } from '../context/LanguageContext';
 
 export const Route = createRootRoute({
-  component: RootComponent,
+  component: RootWrapper,
 });
+
+function RootWrapper() {
+  return (
+    <LanguageProvider>
+      <RootComponent />
+    </LanguageProvider>
+  );
+}
 
 function RootComponent() {
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleOpen = () => setTerminalOpen(true);
@@ -17,25 +29,11 @@ function RootComponent() {
     return () => window.removeEventListener('open-terminal', handleOpen);
   }, []);
 
-  useEffect(() => {
-    const selector = 'h1, h2, h3, p, .eyebrow, .section-label, .stat-label, .service-num, .project-meta, .project-title, .contact-mail, .microcopy';
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(selector));
-    elements.forEach((element) => element.classList.add('type-reveal'));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-typing');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.16 });
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="site-shell">
-      
+      {/* Background with subtle code rain */}
+      <MatrixBackground opacity={0.12} />
+
       {/* Header Navigation Bar */}
       <Header onToggleTerminal={() => setTerminalOpen(true)} />
 
@@ -44,6 +42,12 @@ function RootComponent() {
         <Outlet />
       </main>
 
+      {/* Floating Action Button (Chat-like bottom right) */}
+      <FloatingTerminalButton
+        isOpen={terminalOpen}
+        onClick={() => setTerminalOpen(true)}
+      />
+
       {/* Global Interactive Terminal Modal */}
       <InteractiveTerminal
         isOpen={terminalOpen}
@@ -51,7 +55,13 @@ function RootComponent() {
       />
 
       {/* Footer */}
-      <footer className="site-footer"><span>© {new Date().getFullYear()} Diego Amador</span><a href="https://www.linkedin.com/in/diego-amador-2305/" target="_blank" rel="noreferrer">LinkedIn ↗</a><span>Arquitetura para o próximo estágio</span></footer>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Diego Amador</span>
+        <a href="https://www.linkedin.com/in/diego-amador-2305/" target="_blank" rel="noreferrer">
+          LinkedIn ↗
+        </a>
+        <span>{t('Engenharia de software para o próximo estágio', 'Software engineering for the next stage')}</span>
+      </footer>
 
       {/* DevTools */}
       {import.meta.env.DEV && <TanStackRouterDevtools />}

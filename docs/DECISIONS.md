@@ -18,13 +18,10 @@ Este documento registra as decisões arquiteturais tomadas durante a construçã
 
 ## ADR-002: Tema Cyberpunk Neo-Industrial e Efeitos Sonoros Web Audio API
 
-- **Status**: Aceito
+- **Status**: Substituído pelo ADR-005 (Design System Blueprint & Drafting)
 - **Data**: 2026-08-26
-- **Contexto**: Portfólios tradicionais de software costumam ser genéricos e pouco memoráveis. Queríamos criar um impacto imediato que refletisse alta competência em engenharia e IoT industrial.
-- **Decisão**: Adoptar uma identidade estêtica Cyberpunk Dark com acentos `#00ff66` e integrar um sintetizador Web Audio API puro (`src/utils/audio.ts`) sem dependências externas pesadas.
-- **Consequências**:
-  - *Prós*: Experiência de usuário altamente engajante e interativa; zero bibliotecas pesadas de áudio instaladas.
-  - *Contras*: É necessário tratar navegadores que bloqueiam áudio automático antes do primeiro clique do usuário.
+- **Contexto**: Identidade anterior baseada em verde neon Matrix escuro.
+- **Decisão**: Evoluída no ADR-005 para uma estética própria de Engenharia e Arquitetura com prancheta técnica e traços de sistemas.
 
 ---
 
@@ -49,3 +46,18 @@ Este documento registra as decisões arquiteturais tomadas durante a construçã
 - **Consequências**:
   - *Prós*: Oferece um modo alternativo e divertido de explorar as conquistas técnicas do desenvolvedor.
   - *Contras*: Exige manutenção contínua dos comandos disponíveis para estarem sincronizados com o conteúdo das páginas.
+
+---
+
+## ADR-005: Identidade Visual "Software Architecture Blueprint & Drafting" e Suporte Dual-Theme (Paper & Slate)
+
+- **Status**: Aceito
+- **Data**: 2026-08-26
+- **Contexto**: Superar a estética genérica de "hacker verde" e criar uma identidade marcante e autêntica de Engenheiro e Arquiteto de Software, inspirada em pranchetas de desenho técnico, transferidores, réguas e diagramas de sistemas.
+- **Decisão**: 
+  1. Implementar o Tema Claro **"Vintage Drafting Paper"** (fundo papel vegetal/pergaminho técnico com tinta nanquim e acentos azul blueprint e laranja queimado).
+  2. Implementar o Tema Escuro **"Industrial Dark Slate"** (fundo cinza grafite industrial com traços ciano esquemático).
+  3. Criar o componente **`BlueprintBackground.tsx`** renderizando em Canvas 2D interativo: grade milimetrada, transferidor giratório com cotas de raio, nós de microsserviços interligados (Edge IoT, Broker MQTT, AI Reasoning, DB Multi-Tenant) e carimbo técnico de prancha.
+- **Consequências**:
+  - *Prós*: Identidade visual exclusiva, profissionalismo superior de arquitetura, excelente contraste e flexibilidade para o usuário escolher o tema de preferência.
+  - *Contras*: Exige manutenção de tokens de cor para ambos os modos em todos os componentes.

@@ -2,9 +2,13 @@ import React, { useEffect, useRef } from 'react';
 
 interface MatrixBackgroundProps {
   opacity?: number;
+  intervalMs?: number; // Time in milliseconds between rain steps
 }
 
-export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({ opacity = 0.25 }) => {
+export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({
+  opacity = 0.18,
+  intervalMs = 65, // Slower, relaxed fall speed (65ms per step)
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -15,6 +19,7 @@ export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({ opacity = 0.
     if (!ctx) return;
 
     let animationFrameId: number;
+    let lastDrawTime = 0;
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
@@ -32,8 +37,18 @@ export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({ opacity = 0.
     const columns = Math.floor(canvas.width / fontSize);
     const rainDrops: number[] = Array(columns).fill(1);
 
-    const draw = () => {
-      ctx.fillStyle = 'rgba(6, 9, 14, 0.08)';
+    const colors = ['#8be9fd', '#ffb86c', '#50fa7b', '#f1fa8c'];
+
+    const render = (currentTime: number) => {
+      animationFrameId = requestAnimationFrame(render);
+
+      // Throttle draw speed to slow down falling letters
+      if (currentTime - lastDrawTime < intervalMs) {
+        return;
+      }
+      lastDrawTime = currentTime;
+
+      ctx.fillStyle = 'rgba(19, 20, 28, 0.09)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.font = `${fontSize}px "Fira Code", monospace`;
@@ -41,9 +56,7 @@ export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({ opacity = 0.
       for (let i = 0; i < rainDrops.length; i++) {
         const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
         
-        // Randomly alternate between neon green and cyan
-        const isCyan = i % 4 === 0;
-        ctx.fillStyle = isCyan ? '#00f0ff' : '#00ff66';
+        ctx.fillStyle = colors[i % colors.length];
         
         const x = i * fontSize;
         const y = rainDrops[i] * fontSize;
@@ -55,17 +68,15 @@ export const MatrixBackground: React.FC<MatrixBackgroundProps> = ({ opacity = 0.
         }
         rainDrops[i]++;
       }
-
-      animationFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [intervalMs]);
 
   return (
     <canvas

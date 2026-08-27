@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Luiz Amador da Silva - Resume (EN)</title>
+  <style>
+    @page { margin: 15mm; size: A4; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      line-height: 1.4;
+      font-size: 11.5px;
+      margin: 0;
+      padding: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .header { border-bottom: 2px solid #1f2937; padding-bottom: 8px; margin-bottom: 14px; }
+    h1 { font-size: 20px; font-weight: 800; margin: 0 0 4px; text-transform: uppercase; letter-spacing: -0.02em; }
+    .subtitle { font-size: 13px; font-weight: 700; color: #1e3a8a; margin: 0 0 4px; }
+    .contact-info { font-size: 11px; color: #4b5563; }
+    .contact-info a { color: #2563eb; text-decoration: none; }
+    h2 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px solid #e5e7eb; padding-bottom: 3px; margin: 14px 0 8px; color: #111827; }
+    p { margin: 0 0 6px; }
+    .job { margin-bottom: 12px; }
+    .job-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; }
+    .job-sub { display: flex; justify-content: space-between; color: #4b5563; font-size: 11px; margin-bottom: 4px; font-style: italic; }
+    ul { margin: 0 0 6px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    .skills-grid { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 11px; }
+    .skill-label { font-weight: 700; color: #1f2937; }
+    .edu-item { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11.5px; }
+    .edu-inst { color: #4b5563; font-weight: 400; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="margin-bottom: 16px; text-align: right;">
+    <button onclick="window.print()" style="padding: 8px 16px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="header">
+    <h1>Diego Luiz Amador da Silva</h1>
+    <div class="subtitle">Full Stack Software Engineer | Node.js • TypeScript • React • Python • Industrial IoT</div>
+    <div class="contact-info">
+      Americana, SP, Brazil • +55 19 98915-7891 • <a href="mailto:diego.amador@outlook.com">diego.amador@outlook.com</a> • <a href="https://linkedin.com/in/diego-amador-2305" target="_blank">linkedin.com/in/diego-amador-2305</a> • <a href="https://github.com/DI3G0Amador" target="_blank">github.com/DI3G0Amador</a>
+    </div>
+  </div>
+
+  <h2>Professional Summary</h2>
+  <p>
+    Full Stack Software Engineer with extensive experience in the industrial technology sector, specializing in high-performance web applications, Industrial IoT (IIoT), and legacy system modernization. Proven track record in performance optimization, including re-architecting data pipelines to achieve an 80% reduction in query/render latency. Experienced in building robust full-stack architectures utilizing TypeScript, Node.js, React, and Python, implementing automated testing (TDD/Vitest), containerized deployments with Docker, and integrating AI workflows to accelerate product delivery.
+  </p>
+
+  <h2>Professional Experience</h2>
+
+  <div class="job">
+    <div class="job-header">
+      <span>Full Stack Software Engineer | ROMI S.A.</span>
+      <span>Apr 2026 – Present</span>
+    </div>
+    <div class="job-sub">
+      <span>Industrial Monitoring & Machine Telemetry Squad</span>
+      <span>Santa Bárbara d'Oeste, SP</span>
+    </div>
+    <ul>
+      <li><strong>IoT Architecture & Protocol Migration:</strong> Spearheaded the real-time communication migration from Socket.io to MQTT broker architecture, ensuring 99.9% uptime across 100+ connected industrial machines and boosting telemetry throughput.</li>
+      <li><strong>Full-Stack Modernization:</strong> Architected responsive, component-driven interfaces using React 19, TypeScript, and Tailwind CSS, serving 50+ manufacturing operators with sub-second feedback loops.</li>
+      <li><strong>Product Innovation & AI Integration:</strong> Engineered an AI-driven smart recommendation engine for machine telemetry data and automated financial invoice lookup workflows, reducing operational friction.</li>
+      <li><strong>Engineering Standards:</strong> Applied Spec-Driven Development and leveraged AI coding tools to accelerate feature iteration while conducting rigorous code reviews and maintaining architectural consistency.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span>IT Analyst (Software Development Squad) | ROMI S.A.</span>
+      <span>Apr 2024 – Apr 2026</span>
+    </div>
+    <div class="job-sub">
+      <span>Agile Software Engineering Team</span>
+      <span>Santa Bárbara d'Oeste, SP</span>
+    </div>
+    <ul>
+      <li><strong>Performance Optimization:</strong> Refactored backend services and data queries in core reporting applications, reducing latency from 15s to 3s (80% improvement in load times).</li>
+      <li><strong>DevOps & CI/CD:</strong> Standardized on-premise containerized deployment workflows using Docker, Docker Compose, and automated pipelines, eliminating manual deployment errors.</li>
+      <li><strong>Quality & Mentorship:</strong> Introduced automated testing practices (TDD/Vitest), mentored interns and junior engineers, and enforced weekly code reviews to reduce bug escapes.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span>Technical Support Analyst (Tier 2) | ROMI S.A.</span>
+      <span>Jan 2021 – Apr 2024</span>
+    </div>
+    <div class="job-sub">
+      <span>Infrastructure & Systems Operations</span>
+      <span>Santa Bárbara d'Oeste, SP</span>
+    </div>
+    <ul>
+      <li>Delivered Tier 2 technical support for 300+ industrial users, bridging communication between business units and software teams.</li>
+      <li>Applied Lean Six Sigma (Green Belt) methodologies for root cause analysis, sustaining 99.8% uptime for critical factory systems.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span>Datacenter Operator | ROMI S.A.</span>
+      <span>May 2018 – Jan 2021</span>
+    </div>
+    <div class="job-sub">
+      <span>Data Center Operations</span>
+      <span>Santa Bárbara d'Oeste, SP</span>
+    </div>
+    <ul>
+      <li>Monitored health and uptime of 40+ corporate on-premise servers and executed automated backup and disaster recovery routines.</li>
+    </ul>
+  </div>
+
+  <h2>Technical Skills & Languages</h2>
+  <div class="skills-grid">
+    <span class="skill-label">Languages & Backend:</span>
+    <span>TypeScript, JavaScript (ES6+), Node.js, Python, FastAPI, Express, RESTful APIs, Microservices</span>
+
+    <span class="skill-label">Frontend:</span>
+    <span>React 19, Vite, Next.js, Tailwind CSS, Redux, Context API, Responsive UI / PWA</span>
+
+    <span class="skill-label">Databases & Data:</span>
+    <span>PostgreSQL, SQL Data Modeling, Supabase (RLS & Auth), PocketBase, Redis</span>
+
+    <span class="skill-label">IoT & Real-Time:</span>
+    <span>MQTT, WebSockets, Socket.io, Industrial Machine Telemetry, Sensor Data Acquisition</span>
+
+    <span class="skill-label">DevOps & Testing:</span>
+    <span>Docker, Docker Compose, Linux (Ubuntu/Pop!_OS), Git, GitHub Actions, CI/CD, TDD, Vitest</span>
+
+    <span class="skill-label">Languages:</span>
+    <span>Portuguese: Native | English: Intermediate (B1 / Professional working proficiency in training)</span>
+  </div>
+
+  <h2>Education & Certifications</h2>
+  <div class="edu-item">
+    <span><strong>Postgraduate Specialization in Software Architecture</strong> — <span class="edu-inst">FACUMINAS</span></span>
+    <span>Enrolled / Ongoing</span>
+  </div>
+  <div class="edu-item">
+    <span><strong>Bachelor of Technology (B.Tech.) in Information Technology</strong> — <span class="edu-inst">Fatec Americana</span></span>
+    <span>Jan 2012 – Dec 2016</span>
+  </div>
+  <div class="edu-item">
+    <span><strong>Technical Degree in Computer Science</strong> — <span class="edu-inst">ETEC Polivalente</span></span>
+    <span>Jan 2010 – Dec 2011</span>
+  </div>
+</body>
+</html>

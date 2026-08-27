@@ -13,7 +13,7 @@ interface TypewriterTextProps {
 
 export const TypewriterText: React.FC<TypewriterTextProps> = ({
   text,
-  speed = 18,
+  speed = 35,
   delay = 0,
   className = '',
   playSound = false,

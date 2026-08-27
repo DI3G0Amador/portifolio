@@ -58,60 +58,60 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
       case 'whoami':
         newHistory.push(
           { text: 'NOME: Diego Amador', type: 'accent' },
-          { text: 'CARGO: Engenheiro e Arquiteto de Software Full Stack', type: 'output' },
-          { text: 'SQUAD: Romi (Modernização de Monitoramento de Máquinas Industriais)', type: 'output' },
-          { text: 'FORMAÇÃO: Pós-Graduando em Arquitetura de Software (FACUMINAS)', type: 'system' }
+          { text: 'PAPEL: Engenheiro & Arquiteto de Software Full Stack', type: 'output' },
+          { text: 'ATUAÇÃO: Romi Squad Especializada (Monitoramento Industrial, IoT & IA)', type: 'output' },
+          { text: 'FORMAÇÃO: Pós-graduando em Arquitetura de Software (FACUMINAS) + Graduação Fatec', type: 'output' }
         );
         break;
 
       case 'architecture':
+      case 'impact':
         newHistory.push(
-          { text: '[ ARQUITETURA & IMPACTO TÉCNICO ]', type: 'accent' },
-          { text: '• Reengenharia de Sistemas: Redução de 80% no tempo de resposta (15s ➔ 3s).', type: 'output' },
-          { text: '• IoT & Migração Real-time: Substituição de Socket.io por MQTT para dados de alta vazão.', type: 'output' },
-          { text: '• Soluções SaaS: Arquitetura Multi-Tenant com RLS Supabase e PWAs em React/Next.js.', type: 'system' }
+          { text: 'IMPACTOS DE ARQUITETURA:', type: 'accent' },
+          { text: '⚡ Otimização de Performance: Redução de 80% no tempo de resposta (15s ➔ 3s).', type: 'output' },
+          { text: '📡 Escalabilidade IoT: Migração estratégica de Socket.io para MQTT para dados industriais de alta vazão.', type: 'output' },
+          { text: '☁️ Arquitetura Multi-Tenant: Estruturas escaláveis e seguras com Supabase RLS e APIs RESTful.', type: 'output' }
         );
         break;
 
       case 'skills':
         newHistory.push(
-          { text: 'STACK TÉCNICA:', type: 'accent' },
-          { text: '  • Linguagens & Web: TypeScript, JavaScript, Python, Node.js, React, Next.js, Tailwind CSS', type: 'output' },
-          { text: '  • Banco & Arquitetura: PostgreSQL, Supabase (RLS & Auth), APIs RESTful', type: 'output' },
-          { text: '  • IoT & Tempo Real: MQTT, Socket.io, WebSockets, Coleta Industrial', type: 'output' },
-          { text: '  • DevOps & Ferramentas: Linux, Docker, Git, GitHub, VS Code, OpenAI/Gemini APIs', type: 'output' }
+          { text: 'PRINCIPAIS TECNOLOGIAS:', type: 'accent' },
+          { text: '• Backend & Arquitetura: Node.js, TypeScript, Python, PostgreSQL, Supabase RLS, Docker, Linux, APIs RESTful.', type: 'output' },
+          { text: '• IoT & Realtime: Protocolo MQTT, WebSockets, Coleta de dados industriais Romi.', type: 'output' },
+          { text: '• Frontend: React, Next.js, PWAs, Tailwind CSS, TanStack Router/Query.', type: 'output' },
+          { text: '• IA & Automação: Integração OpenAI/Gemini, Prompt Engineering, Power Apps.', type: 'output' }
         );
         break;
 
       case 'education':
         newHistory.push(
-          { text: 'FORMAÇÃO & MENTORIA:', type: 'accent' },
-          { text: '  1. Pós-Graduação em Arquitetura de Software (FACUMINAS)', type: 'output' },
-          { text: '  2. Graduação em Tecnologia (Fatec Americana)', type: 'output' },
-          { text: '  3. Mentoria de Estagiários (Boas Práticas, Arquitetura & Code Review)', type: 'system' }
-        );
-        break;
-
-      case 'contact':
-        newHistory.push(
-          { text: 'E-MAIL: diego.amador@outlook.com', type: 'accent' },
-          { text: 'LINKEDIN: https://www.linkedin.com/in/diego-amador-2305/', type: 'output' },
-          { text: 'STATUS: Aberto a conexões sobre Arquitetura de Software, IoT e IA.', type: 'system' }
+          { text: 'FORMAÇÃO ACADÊMICA & MENTORIA:', type: 'accent' },
+          { text: '🎓 Pós-Graduação em Arquitetura de Software - FACUMINAS (Em andamento)', type: 'output' },
+          { text: '🎓 Graduação em Tecnologia - Fatec Americana', type: 'output' },
+          { text: '👥 Mentoria Técnica: Liderança e formação de novos desenvolvedores na Romi.', type: 'output' }
         );
         break;
 
       case 'projects':
         newHistory.push(
-          { text: 'CASES DE SUCESSO:', type: 'accent' },
-          { text: '  1. Romi IoT Machine Monitoring (Socket.io ➔ MQTT Migration)', type: 'output' },
-          { text: '  2. Otimização de Performance Legada (15s ➔ 3s)', type: 'output' },
-          { text: '  3. SaaS Multi-Tenant & IA Integration (Supabase + OpenAI/Gemini)', type: 'output' }
+          { text: 'CASES PRINCIPAIS:', type: 'accent' },
+          { text: '1. Monitoramento Industrial Romi (IoT & MQTT)', type: 'output' },
+          { text: '2. Reengenharia de Performance Legada (80% Redução de Carga)', type: 'output' },
+          { text: '3. Solução SaaS Multi-Tenant & Assistentes IA', type: 'output' }
+        );
+        break;
+
+      case 'contact':
+        newHistory.push(
+          { text: 'CANAIS DE CONTATO:', type: 'accent' },
+          { text: '✉️ E-mail: diego.amador@outlook.com', type: 'output' },
+          { text: '💼 LinkedIn: https://linkedin.com/in/diego-amador-2305', type: 'output' }
         );
         break;
 
       case 'clear':
         setHistory([]);
-        setInputVal('');
         return;
 
       case 'exit':
@@ -139,12 +139,12 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
-      <div className="w-full max-w-3xl h-[520px] bg-[#020403] border border-[#00ff66] rounded-lg shadow-[0_0_50px_rgba(0,255,102,0.2)] flex flex-col overflow-hidden font-mono text-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+      <div className="w-full max-w-3xl h-[520px] bg-[#14151e] border border-[#8be9fd] rounded-lg shadow-[0_0_50px_rgba(139,233,253,0.25)] flex flex-col overflow-hidden font-mono text-sm">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#070d09] border-b border-[#18291d] select-none">
-          <div className="flex items-center gap-2 text-xs text-[#00ff66] font-bold">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#1f202b] border-b border-[#363847] select-none">
+          <div className="flex items-center gap-2 text-xs text-[#50fa7b] font-bold">
             <TerminalIcon size={16} />
             <span>diego-amador@romi-architecture-cli:~</span>
           </div>
@@ -153,27 +153,27 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
               soundFx.playExecute();
               onClose();
             }}
-            className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#18291d] transition-colors cursor-pointer"
+            className="p-1 rounded text-[#6272a4] hover:text-[#f8f8f2] hover:bg-[#363847] transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 p-5 overflow-y-auto space-y-2 bg-[#020403]">
+        <div className="flex-1 p-5 overflow-y-auto space-y-2 bg-[#14151e]">
           {history.map((line, idx) => (
             <div
               key={idx}
               className={`leading-relaxed ${
                 line.type === 'input'
-                  ? 'text-slate-200 font-semibold'
+                  ? 'text-[#f8f8f2] font-semibold'
                   : line.type === 'accent'
-                  ? 'text-[#00ff66] font-bold'
+                  ? 'text-[#ffb86c] font-bold'
                   : line.type === 'system'
-                  ? 'text-emerald-400'
+                  ? 'text-[#8be9fd]'
                   : line.type === 'error'
-                  ? 'text-rose-400'
-                  : 'text-slate-400'
+                  ? 'text-[#ff5555]'
+                  : 'text-[#6272a4]'
               }`}
             >
               {line.text}
@@ -183,8 +183,8 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
         </div>
 
         {/* Input */}
-        <div className="flex items-center gap-2 px-5 py-3.5 bg-[#070d09] border-t border-[#18291d]">
-          <span className="text-[#00ff66] font-bold">&gt;</span>
+        <div className="flex items-center gap-2 px-5 py-3.5 bg-[#1f202b] border-t border-[#363847]">
+          <span className="text-[#ffb86c] font-bold">&gt;</span>
           <input
             ref={inputRef}
             type="text"
@@ -192,11 +192,11 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder='Digite "help", "whoami", "architecture" ou "contact"...'
-            className="flex-1 bg-transparent text-slate-100 focus:outline-none font-mono text-sm caret-[#00ff66]"
+            className="flex-1 bg-transparent text-[#f8f8f2] focus:outline-none font-mono text-sm caret-[#8be9fd]"
           />
           <button
             onClick={() => handleCommand(inputVal)}
-            className="text-slate-400 hover:text-[#00ff66] transition-colors cursor-pointer"
+            className="text-[#6272a4] hover:text-[#ffb86c] transition-colors cursor-pointer"
           >
             <CornerDownLeft size={16} />
           </button>

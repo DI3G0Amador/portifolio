@@ -1,225 +1,265 @@
-import { useState } from 'react';
-import { Cpu, Server, Database, Zap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Cpu, Server, Database, Zap, Lock, ArrowRight, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
 import { soundFx } from '../utils/audio';
 
 export const ArchitectureEstimator: React.FC = () => {
-  const [usersScale, setUsersScale] = useState<'1k' | '25k' | '100k' | '1M'>('25k');
-  const [workloadType, setWorkloadType] = useState<'fintech' | 'realtime' | 'ai' | 'saas'>('saas');
-  const [availability, setAvailability] = useState<'99.9' | '99.99' | '99.999'>('99.99');
+  const [scale, setScale] = useState<'1k' | '25k' | '100k' | '1M'>('25k');
+  const [workload, setWorkload] = useState<'saas' | 'fintech' | 'realtime' | 'ai'>('saas');
 
-  const getArchitectureSpecs = () => {
-    let gateway = 'Go / Node.js API Gateway (Reverse Proxy)';
-    let compute = 'Docker / ECS Fargate Containers';
+  const getSpecs = () => {
+    let scaleLabel = '25.000 Usuários Ativos (Fase de Tração)';
+    let gateway = 'Go / Node.js Reverse Proxy & Rate Limiting';
+    let compute = 'ECS Containers / Docker Auto-Scale';
     let database = 'PostgreSQL Primary + Read Replica';
-    let cache = 'Redis Single Node';
-    let messaging = 'RabbitMQ Event Queue';
-    let infraEst = '$150 - $450 / mês';
-    let keyChallenge = 'Garantir resposta rápida com cache inteligente e prevenir gargalos em requisições concorrentes.';
+    let cache = 'Redis In-Memory Cache';
+    let messaging = 'RabbitMQ / SQS Event Queue';
+    let challenge = 'Garantir resposta rápida com cache inteligente e prevenir concorrência em requisições simultâneas.';
 
-    if (usersScale === '100k' || usersScale === '1M') {
-      compute = 'Kubernetes (EKS / GKE) Cluster auto-scalable';
-      database = 'PostgreSQL Distributed / Aurora Serverless v2 + Sharding';
-      cache = 'Redis Cluster (Multi-AZ in-memory cache)';
+    if (scale === '1k') {
+      scaleLabel = '1.000 Usuários Ativos (MVP / Validação)';
+      compute = 'Container VPS Otimizado (Docker)';
+      database = 'PostgreSQL Single Instance Otimizado';
+      cache = 'Redis Cache Local';
+      messaging = 'BullMQ Background Jobs';
+      challenge = 'Estrutura enxuta para validação rápida com baixo custo e zero débito técnico.';
+    } else if (scale === '100k') {
+      scaleLabel = '100.000 Usuários Ativos (Escala Acelerada)';
+      compute = 'Cluster Kubernetes (EKS / GKE) Auto-Scalable';
+      database = 'PostgreSQL Distribuído com Read Replicas';
+      cache = 'Redis Cluster Multi-AZ';
+      messaging = 'Apache Kafka / RabbitMQ Distribuído';
+      challenge = 'Eliminar gargalos de banco e manter alta vazão em picos repentinos de tráfego.';
+    } else if (scale === '1M') {
+      scaleLabel = '1.000.000+ Usuários (Enterprise / High Load)';
+      compute = 'Kubernetes Multi-Region + Istio Mesh';
+      database = 'Aurora Serverless v2 + Sharding & Particionamento';
+      cache = 'Redis In-Memory Cluster Mesh';
       messaging = 'Apache Kafka Event Streaming Bus';
+      challenge = 'Garantir latência global < 50ms com tolerância a particionamento de rede.';
     }
 
-    if (workloadType === 'fintech') {
-      gateway = 'Go (Golang) High-Throughput API Gateway (Zero-Allocation)';
-      keyChallenge = 'Consistência ACID estrita, idempotência de pagamentos, audit log imutável e proteção contra Race Conditions.';
-      infraEst = usersScale === '1M' ? '$2,500 - $6,000 / mês' : '$600 - $1,800 / mês';
-    } else if (workloadType === 'realtime') {
-      gateway = 'Go WebSocket Cluster + Load Balancer sticky sessions';
-      keyChallenge = 'Manter 50.000+ conexões simultâneas de WebSockets sem estouro de memória.';
-      infraEst = usersScale === '1M' ? '$1,800 - $4,500 / mês' : '$400 - $1,200 / mês';
-    } else if (workloadType === 'ai') {
-      compute = 'Python FastAPI Workers + GPU Auto-scaling + Go Task Queue';
-      keyChallenge = 'Gerenciamento de filas pesadas de Inferência de IA e streaming de respostas (SSE/gRPC).';
-      infraEst = usersScale === '1M' ? '$3,500 - $10,000+ / mês' : '$800 - $2,500 / mês';
+    if (workload === 'fintech') {
+      gateway = 'Go High-Throughput Gateway (Zero-Allocation)';
+      challenge = 'Consistência ACID estrita, idempotência de pagamentos, audit log e proteção contra Race Conditions.';
+    } else if (workload === 'realtime') {
+      gateway = 'Go WebSocket Cluster + Sticky Session LB';
+      challenge = 'Sustentar 50.000+ conexões simultâneas de WebSockets / MQTT sem estouro de memória.';
+    } else if (workload === 'ai') {
+      compute = 'FastAPI Workers + GPU Auto-scaling + Go Task Dispatcher';
+      challenge = 'Gerenciamento de filas pesadas de Inferência de IA, pooling de GPUs e streaming de respostas.';
     }
 
-    return { gateway, compute, database, cache, messaging, infraEst, keyChallenge };
+    return { scaleLabel, gateway, compute, database, cache, messaging, challenge };
   };
 
-  const specs = getArchitectureSpecs();
+  const specs = getSpecs();
+
+  const handleScrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    soundFx.playExecute();
+    document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section id="arquitetura" className="section bg-[#040805]">
-      <div className="section-grid mb-12">
+    <section id="arquitetura" className="section">
+      <div className="section-header">
         <span className="section-label">03 / DIMENSIONAMENTO INTERATIVO</span>
         <h2 className="section-heading">
-          Simulador de <em>Estrutura & Carga</em>
+          Simulador de <em>Estrutura & Arquitetura</em>
         </h2>
+        <p className="section-desc">
+          Selecione a escala e o tipo do seu sistema para visualizar a topologia recomendada e os principais desafios técnicos.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Main Unified Calculator Card */}
+      <div className="w-full bg-[#161722] border border-[#2e303e] rounded-2xl p-6 md:p-8 space-y-8 shadow-2xl">
         
-        {/* Controls Column */}
-        <div className="lg:col-span-5 space-y-6 font-mono text-xs">
-          
-          {/* 1. Scale */}
-          <div className="p-6 rounded-lg bg-[#070e0a] border border-[#18291d]">
-            <label className="block text-slate-400 uppercase tracking-wider mb-3">
-              1. Escala Estimada de Usuários Ativos
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                { id: '1k', label: '1,000 (MVP)' },
-                { id: '25k', label: '25,000 (Tração)' },
-                { id: '100k', label: '100,000 (Escala)' },
-                { id: '1M', label: '1,000,000+ (High Load)' },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    soundFx.playHover();
-                    setUsersScale(item.id as any);
-                  }}
-                  className={`p-3 rounded border text-left transition-all cursor-pointer ${
-                    usersScale === item.id
-                      ? 'bg-[#00ff66] text-black font-bold border-[#00ff66] shadow-[0_0_15px_rgba(0,255,102,0.4)]'
-                      : 'bg-[#030604] text-slate-300 border-[#18291d] hover:border-[#253d2c]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+        {/* Step 1: Scale Selector */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono font-bold text-[#8be9fd] uppercase tracking-wider flex items-center gap-2">
+              <Sparkles size={14} />
+              <span>1. Escala Estimada de Usuários</span>
+            </span>
+            <span className="text-xs font-mono text-[#8085a2]">{scale.toUpperCase()}</span>
           </div>
 
-          {/* 2. Workload */}
-          <div className="p-6 rounded-lg bg-[#070e0a] border border-[#18291d]">
-            <label className="block text-slate-400 uppercase tracking-wider mb-3">
-              2. Perfil de Carga da Aplicação
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                { id: 'saas', label: 'SaaS / B2B Web' },
-                { id: 'fintech', label: 'Fintech / Transações' },
-                { id: 'realtime', label: 'Real-time / Chat' },
-                { id: 'ai', label: 'IA & Heavy Data' },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    soundFx.playHover();
-                    setWorkloadType(item.id as any);
-                  }}
-                  className={`p-3 rounded border text-left transition-all cursor-pointer ${
-                    workloadType === item.id
-                      ? 'bg-[#e6f9ed] text-black font-bold border-[#e6f9ed]'
-                      : 'bg-[#030604] text-slate-300 border-[#18291d] hover:border-[#253d2c]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              { id: '1k', title: '1.000', sub: 'MVP Inicial' },
+              { id: '25k', title: '25.000', sub: 'Tração' },
+              { id: '100k', title: '100.000', sub: 'Escala' },
+              { id: '1M', title: '1.000.000+', sub: 'Enterprise' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  soundFx.playHover();
+                  setScale(item.id as any);
+                }}
+                className={`py-3.5 px-4 rounded-xl border text-center transition-all cursor-pointer ${
+                  scale === item.id
+                    ? 'bg-[#8be9fd]/15 border-[#8be9fd] text-[#f8f8f2] shadow-[0_0_20px_rgba(139,233,253,0.2)] ring-1 ring-[#8be9fd]'
+                    : 'bg-[#111218] border-[#2e303e] text-[#94a3b8] hover:border-[#6272a4] hover:text-[#f8f8f2]'
+                }`}
+              >
+                <div className="font-mono font-bold text-base text-[#f8f8f2]">{item.title}</div>
+                <div className="text-xs text-[#8085a2] mt-0.5 font-sans">{item.sub}</div>
+              </button>
+            ))}
           </div>
-
-          {/* 3. Availability */}
-          <div className="p-6 rounded-lg bg-[#070e0a] border border-[#18291d]">
-            <label className="block text-slate-400 uppercase tracking-wider mb-3">
-              3. Meta de Disponibilidade (SLA)
-            </label>
-            <div className="flex gap-2">
-              {[
-                { id: '99.9', label: '99.9% (Normal)' },
-                { id: '99.99', label: '99.99% (Alta Risco)' },
-                { id: '99.999', label: '99.999% (Multi-region)' },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    soundFx.playHover();
-                    setAvailability(item.id as any);
-                  }}
-                  className={`flex-1 p-2.5 rounded border text-center transition-all cursor-pointer ${
-                    availability === item.id
-                      ? 'bg-[#0f1f14] text-[#00ff66] font-bold border-[#00ff66]'
-                      : 'bg-[#030604] text-slate-300 border-[#18291d] hover:border-[#253d2c]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
         </div>
 
-        {/* Display Column */}
-        <div className="lg:col-span-7 p-8 rounded-lg bg-[#08120a] border border-[#00ff66]/40 space-y-6 font-mono text-sm shadow-[0_0_30px_rgba(0,255,102,0.1)]">
+        {/* Step 2: Workload Selector */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono font-bold text-[#ffb86c] uppercase tracking-wider flex items-center gap-2">
+              <Cpu size={14} />
+              <span>2. Perfil de Carga da Aplicação</span>
+            </span>
+            <span className="text-xs font-mono text-[#8085a2]">{workload.toUpperCase()}</span>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              { id: 'saas', title: 'SaaS & Web', sub: 'B2B Multi-tenant' },
+              { id: 'fintech', title: 'Fintech', sub: 'Transações ACID' },
+              { id: 'realtime', title: 'Tempo Real', sub: 'IoT & WebSockets' },
+              { id: 'ai', title: 'IA & Dados', sub: 'Pipelines & LLMs' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  soundFx.playHover();
+                  setWorkload(item.id as any);
+                }}
+                className={`py-3.5 px-4 rounded-xl border text-center transition-all cursor-pointer ${
+                  workload === item.id
+                    ? 'bg-[#ffb86c]/15 border-[#ffb86c] text-[#f8f8f2] shadow-[0_0_20px_rgba(255,184,108,0.2)] ring-1 ring-[#ffb86c]'
+                    : 'bg-[#111218] border-[#2e303e] text-[#94a3b8] hover:border-[#6272a4] hover:text-[#f8f8f2]'
+                }`}
+              >
+                <div className="font-mono font-bold text-base text-[#f8f8f2]">{item.title}</div>
+                <div className="text-xs text-[#8085a2] mt-0.5 font-sans">{item.sub}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Step 3: Architecture Blueprint Output */}
+        <div className="p-6 md:p-7 rounded-xl bg-[#111218] border border-[#2e303e] space-y-6">
           
-          <div className="flex items-center justify-between border-b border-[#18291d] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#2e303e]">
             <div>
-              <span className="text-xs text-[#00ff66] uppercase font-bold tracking-wider block">BLUEPRINT DE ESTRUTURA</span>
-              <h3 className="text-xl font-bold text-white mt-1">
-                Topology // {usersScale.toUpperCase()} USERS
+              <span className="text-[11px] font-mono text-[#50fa7b] font-bold uppercase tracking-wider block">
+                TOPOLOGIA RECOMENDADA
+              </span>
+              <h3 className="text-lg md:text-xl font-bold font-mono text-[#f8f8f2] mt-0.5">
+                {specs.scaleLabel}
               </h3>
             </div>
-            <div className="px-3 py-1 rounded bg-[#020403] border border-[#18291d] text-slate-300 text-xs">
-              SLA Target: {availability}%
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#161722] border border-[#2e303e] text-xs font-mono text-[#50fa7b]">
+              <ShieldCheck size={15} />
+              <span>SLA Alvo: 99.99%</span>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <div className="flex items-start gap-3 p-3.5 rounded bg-[#030604] border border-[#18291d]">
-              <Zap className="text-[#00ff66] shrink-0 mt-0.5" size={18} />
-              <div>
-                <span className="text-xs text-slate-400 block">Gateway & Roteamento:</span>
-                <span className="text-slate-100 font-semibold">{specs.gateway}</span>
+          {/* 4 Technical Component Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono">
+            
+            <div className="p-4 rounded-xl bg-[#161722] border border-[#2e303e] flex items-start gap-3.5">
+              <div className="p-2.5 rounded-lg bg-[#111218] text-[#50fa7b] border border-[#2e303e] shrink-0 mt-0.5">
+                <Zap size={18} />
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-[#6272a4] uppercase font-bold block">Gateway & Roteamento</span>
+                <span className="text-[#f8f8f2] font-semibold text-sm leading-snug">{specs.gateway}</span>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded bg-[#030604] border border-[#18291d]">
-              <Cpu className="text-emerald-400 shrink-0 mt-0.5" size={18} />
-              <div>
-                <span className="text-xs text-slate-400 block">Processamento / Compute:</span>
-                <span className="text-slate-100 font-semibold">{specs.compute}</span>
+            <div className="p-4 rounded-xl bg-[#161722] border border-[#2e303e] flex items-start gap-3.5">
+              <div className="p-2.5 rounded-lg bg-[#111218] text-[#8be9fd] border border-[#2e303e] shrink-0 mt-0.5">
+                <Cpu size={18} />
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-[#6272a4] uppercase font-bold block">Processamento / Compute</span>
+                <span className="text-[#f8f8f2] font-semibold text-sm leading-snug">{specs.compute}</span>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded bg-[#030604] border border-[#18291d]">
-              <Database className="text-[#00ff66] shrink-0 mt-0.5" size={18} />
-              <div>
-                <span className="text-xs text-slate-400 block">Banco de Dados & Cache:</span>
-                <span className="text-slate-100 font-semibold">{specs.database} + {specs.cache}</span>
+            <div className="p-4 rounded-xl bg-[#161722] border border-[#2e303e] flex items-start gap-3.5">
+              <div className="p-2.5 rounded-lg bg-[#111218] text-[#8be9fd] border border-[#2e303e] shrink-0 mt-0.5">
+                <Database size={18} />
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-[#6272a4] uppercase font-bold block">Banco de Dados & Cache</span>
+                <span className="text-[#f8f8f2] font-semibold text-sm leading-snug">{specs.database} + {specs.cache}</span>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded bg-[#030604] border border-[#18291d]">
-              <Server className="text-emerald-400 shrink-0 mt-0.5" size={18} />
-              <div>
-                <span className="text-xs text-slate-400 block">Filas / Event Streaming:</span>
-                <span className="text-slate-100 font-semibold">{specs.messaging}</span>
+            <div className="p-4 rounded-xl bg-[#161722] border border-[#2e303e] flex items-start gap-3.5">
+              <div className="p-2.5 rounded-lg bg-[#111218] text-[#ffb86c] border border-[#2e303e] shrink-0 mt-0.5">
+                <Server size={18} />
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-[#6272a4] uppercase font-bold block">Mensageria & Filas</span>
+                <span className="text-[#f8f8f2] font-semibold text-sm leading-snug">{specs.messaging}</span>
               </div>
             </div>
+
           </div>
 
-          <div className="p-4 rounded bg-[#020403] border border-[#00ff66]/30 space-y-1">
-            <span className="text-xs text-[#00ff66] font-bold block uppercase tracking-wider">
-              ⚠️ PRINCIPAL DESAFIO TÉCNICO A EVITAR:
-            </span>
-            <p className="text-sm text-slate-300 font-sans leading-relaxed">
-              {specs.keyChallenge}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#18291d]">
+          {/* Key Challenge Box */}
+          <div className="p-4 rounded-xl bg-[#ffb86c]/10 border border-[#ffb86c]/30 flex items-start gap-3">
+            <AlertCircle size={18} className="text-[#ffb86c] shrink-0 mt-0.5" />
             <div>
-              <span className="text-xs text-slate-400 block">Estimativa de Custo Cloud:</span>
-              <span className="text-xl font-bold text-[#00ff66]">{specs.infraEst}</span>
+              <span className="text-xs font-mono text-[#ffb86c] font-bold block uppercase tracking-wider">
+                Ponto de Atenção Arquitetural:
+              </span>
+              <p className="text-xs text-slate-300 font-sans leading-relaxed mt-1">
+                {specs.challenge}
+              </p>
+            </div>
+          </div>
+
+          {/* Pricing Curiosity & CTA Bottom Bar */}
+          <div className="pt-4 border-t border-[#2e303e] flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <div
+              className="cursor-pointer group flex items-center gap-3.5 w-full sm:w-auto"
+              onClick={handleScrollToContact}
+              title="Clique para destravar o orçamento detalhado"
+            >
+              <div className="p-3 rounded-xl bg-[#161722] border border-[#ffb86c]/40 text-[#ffb86c] group-hover:scale-105 transition-transform">
+                <Lock size={18} />
+              </div>
+              <div>
+                <span className="text-[10px] font-mono text-[#8085a2] uppercase font-bold block">
+                  Estimativa de Infraestrutura Cloud:
+                </span>
+                <div className="flex items-center gap-2.5 mt-0.5">
+                  <span className="text-lg font-bold font-mono text-[#50fa7b] blur-[5px] select-none group-hover:blur-[3px] transition-all">
+                    R$ •••••• /mês
+                  </span>
+                  <span className="text-xs font-mono text-[#ffb86c] font-bold underline decoration-dotted group-hover:text-[#f8f8f2]">
+                    Sob Consulta ↗
+                  </span>
+                </div>
+              </div>
             </div>
 
             <a
-              href="https://www.linkedin.com/in/diego-amador-2305/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="header-contact no-underline text-center justify-center font-bold"
-              onClick={() => soundFx.playExecute()}
+              href="#contato"
+              onClick={handleScrollToContact}
+              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#8be9fd] text-[#13141c] hover:bg-[#a6edff] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(139,233,253,0.3)] hover:shadow-[0_0_25px_rgba(139,233,253,0.5)] cursor-pointer no-underline shrink-0"
             >
-              <span>SOLICITAR ESTRUTURA ➔</span>
+              <span>SOLICITAR ANÁLISE COMPLETA</span>
+              <ArrowRight size={15} />
             </a>
+
           </div>
 
         </div>
