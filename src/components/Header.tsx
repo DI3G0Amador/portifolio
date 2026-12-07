@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleTerminal }) => {
           
           {/* Logo Wordmark */}
           <Link to="/" className="wordmark" onMouseEnter={() => soundFx.playHover()}>
-            DIEGO AMADOR <span>{t('FULL STACK & IOT', 'FULL STACK & IOT')}</span>
+            DIEGO AMADOR <span>{t('FULL STACK · AI · IOT', 'FULL STACK · AI · IOT')}</span>
           </Link>
 
           {/* Navigation Links */}

@@ -8,16 +8,16 @@ export const EducationSection: React.FC = () => {
 
   const education = [
     {
-      degree: t('Pós-Graduação em Arquitetura de Software', 'Postgraduate Specialization in Software Architecture'),
-      institution: 'FACUMINAS',
-      period: t('Especialização em Andamento', 'Enrolled / Ongoing'),
+      degree: t('Pós-graduação Lato Sensu — Especialização em Arquitetura de Software', 'Postgraduate Specialization in Software Architecture'),
+      institution: 'Instituto Faculeste',
+      period: t('Ago 2026 – Atual', 'Aug 2026 – Present'),
       desc: lang === 'pt'
         ? 'Foco em microsserviços, padrões de arquitetura, escalabilidade, sistemas distribuídos e segurança corporativa.'
         : 'Focus on microservices, architecture patterns, scalability, distributed systems, and enterprise security.',
     },
     {
-      degree: t('Graduação em Tecnologia da Informação', 'Bachelor of Technology (B.Tech.) in Information Technology'),
-      institution: 'Fatec Americana "Ministro Ralph Biasi"',
+      degree: t('Tecnólogo em Tecnologia da Informação', 'Bachelor of Technology in Information Technology'),
+      institution: 'FATEC Americana "Ministro Ralph Biasi"',
       period: '2012 – 2016',
       desc: lang === 'pt'
         ? 'Base sólida em engenharia de software, redes de computadores, estruturas de dados, banco de dados e algoritmos.'
@@ -41,10 +41,10 @@ export const EducationSection: React.FC = () => {
     },
     {
       name: t('Inglês', 'English'),
-      level: t('Intermediário (B1)', 'Intermediate (B1)'),
+      level: t('Intermediário', 'Intermediate'),
       desc: t(
-        'Leitura técnica, documentação, escrita de specs e conversação.',
-        'Technical reading, documentation, spec writing, and conversational proficiency.'
+        'Comunicação técnica e escrita.',
+        'Technical & written communication.'
       ),
     },
   ];
@@ -132,12 +132,12 @@ export const EducationSection: React.FC = () => {
             <div className="p-5 rounded-2xl bg-[#1c1d28] border border-[#35384a] space-y-2 font-mono text-xs">
               <div className="flex items-center gap-2 text-[#ffb86c]">
                 <BookOpen size={15} />
-                <span className="font-bold uppercase tracking-wider text-[11px]">{t('Metodologia', 'Methodology')}</span>
+                <span className="font-bold uppercase tracking-wider text-[11px]">{t('AI Enablement & Engenharia', 'AI Enablement & Engineering')}</span>
               </div>
               <p className="text-xs text-slate-300 font-sans leading-relaxed">
                 {t(
-                  'Certificação Lean Six Sigma (Green Belt) para análise rigorosa de causa raiz e garantia de qualidade contínua.',
-                  'Lean Six Sigma (Green Belt) certification for rigorous root-cause analysis and continuous quality assurance.'
+                  'Spec-Driven Development e Quality Gates com IA (+30% de velocidade de entrega), mentoria técnica de desenvolvedores e webinars corporativos de IA generativa.',
+                  'Spec-Driven Development and AI Quality Gates (+30% delivery velocity), technical mentorship of developers, and corporate Generative AI webinars.'
                 )}
               </p>
             </div>

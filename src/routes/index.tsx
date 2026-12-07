@@ -5,7 +5,6 @@ import { ExperienceTimeline } from '../components/ExperienceTimeline';
 import { ProjectsShowcase } from '../components/ProjectsShowcase';
 import { TechStackGrid } from '../components/TechStackGrid';
 import { EducationSection } from '../components/EducationSection';
-import { AgentReadyBrief } from '../components/AgentReadyBrief';
 import { ContactSection } from '../components/ContactSection';
 
 export const Route = createFileRoute('/')({ component: Index });
@@ -31,10 +30,7 @@ function Index() {
       {/* 05 / Formação Acadêmica & Idiomas */}
       <EducationSection />
 
-      {/* 06 / Agent-Ready Brief (LLM / AI Harness Ready) */}
-      <AgentReadyBrief />
-
-      {/* 07 / Contato & Conexão Direta */}
+      {/* 06 / Contato & Conexão Direta */}
       <ContactSection />
     </>
   );

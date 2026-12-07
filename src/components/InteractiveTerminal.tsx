@@ -16,7 +16,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
   const [inputVal, setInputVal] = useState('');
   const [history, setHistory] = useState<TerminalLine[]>([
     { text: '=======================================================', type: 'system' },
-    { text: '  DIEGO AMADOR // SOFTWARE ARCHITECT & IOT CLI v3.2.0', type: 'accent' },
+    { text: '  DIEGO AMADOR // FULL STACK & AI ENGINEER CLI v4.0.0', type: 'accent' },
     { text: '  Digite "help" para ver a lista de comandos disponíveis.', type: 'system' },
     { text: '=======================================================', type: 'system' },
   ]);
@@ -44,12 +44,12 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
       case 'help':
         newHistory.push(
           { text: 'Comandos Disponíveis:', type: 'accent' },
-          { text: '  whoami       - Perfil de Diego Amador (Romi Squad & Arquitetura)', type: 'output' },
-          { text: '  architecture - Impacto de performance e migração MQTT', type: 'output' },
-          { text: '  skills       - Stacks técnicas e tecnologias', type: 'output' },
-          { text: '  education    - Pós-Graduação (FACUMINAS) & Fatec Americana', type: 'output' },
-          { text: '  projects     - Cases reais de otimização 80% e IoT', type: 'output' },
-          { text: '  contact      - E-mail direto (diego.amador@outlook.com) e LinkedIn', type: 'output' },
+          { text: '  whoami       - Perfil de Diego Amador (15+ anos, ROMI Pulse IoT & IA)', type: 'output' },
+          { text: '  architecture - Impacto de performance (83%), MQTT e CI/CD zero-downtime', type: 'output' },
+          { text: '  skills       - Stack técnica (TS, Node, React, Python, Go, MCP)', type: 'output' },
+          { text: '  education    - Pós-Graduação (Instituto Faculeste), FATEC e ETEC', type: 'output' },
+          { text: '  projects     - Synfrac, Pulse Industrial IoT e AI Image Forensics', type: 'output' },
+          { text: '  contact      - E-mail, LinkedIn e GitHub', type: 'output' },
           { text: '  clear        - Limpar a tela do terminal', type: 'output' },
           { text: '  exit         - Fechar o terminal CLI', type: 'output' }
         );
@@ -57,10 +57,10 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
 
       case 'whoami':
         newHistory.push(
-          { text: 'NOME: Diego Amador', type: 'accent' },
-          { text: 'PAPEL: Engenheiro & Arquiteto de Software Full Stack', type: 'output' },
-          { text: 'ATUAÇÃO: Romi Squad Especializada (Monitoramento Industrial, IoT & IA)', type: 'output' },
-          { text: 'FORMAÇÃO: Pós-graduando em Arquitetura de Software (FACUMINAS) + Graduação Fatec', type: 'output' }
+          { text: 'NOME: Diego Luiz Amador da Silva', type: 'accent' },
+          { text: 'PAPEL: Full Stack & AI-Native Software Engineer (15+ anos em tecnologia)', type: 'output' },
+          { text: 'ATUAÇÃO: ROMI S.A. — Plataforma Pulse (Industrial IoT & 100+ Máquinas CNC)', type: 'output' },
+          { text: 'FORMAÇÃO: Pós-graduando em Arquitetura de Software (Instituto Faculeste) + FATEC Americana', type: 'output' }
         );
         break;
 
@@ -68,37 +68,39 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
       case 'impact':
         newHistory.push(
           { text: 'IMPACTOS DE ARQUITETURA:', type: 'accent' },
-          { text: '⚡ Otimização de Performance: Redução de 80% no tempo de resposta (15s ➔ 3s).', type: 'output' },
-          { text: '📡 Escalabilidade IoT: Migração estratégica de Socket.io para MQTT para dados industriais de alta vazão.', type: 'output' },
-          { text: '☁️ Arquitetura Multi-Tenant: Estruturas escaláveis e seguras com Supabase RLS e APIs RESTful.', type: 'output' }
+          { text: '⚡ Performance Web: Redução de 83% no carregamento (18s → 3s) com React 19, Vite, Tailwind e Redux.', type: 'output' },
+          { text: '📡 Edge IoT & MQTT: Agente Node.js paralelo + Mosquitto + fila em RAM em lote (99,9% uptime em 100+ CNC).', type: 'output' },
+          { text: '🐳 CI/CD Zero-Downtime: Migração de Cloud Foundry para Docker Compose, Gitea, Drone CI, Nginx, Portainer e serviços em Go.', type: 'output' },
+          { text: '🤖 AI Enablement: Spec-Driven Development e Quality Gates com IA (+30% de velocidade de entrega).', type: 'output' }
         );
         break;
 
       case 'skills':
         newHistory.push(
           { text: 'PRINCIPAIS TECNOLOGIAS:', type: 'accent' },
-          { text: '• Backend & Arquitetura: Node.js, TypeScript, Python, PostgreSQL, Supabase RLS, Docker, Linux, APIs RESTful.', type: 'output' },
-          { text: '• IoT & Realtime: Protocolo MQTT, WebSockets, Coleta de dados industriais Romi.', type: 'output' },
-          { text: '• Frontend: React, Next.js, PWAs, Tailwind CSS, TanStack Router/Query.', type: 'output' },
-          { text: '• IA & Automação: Integração OpenAI/Gemini, Prompt Engineering, Power Apps.', type: 'output' }
+          { text: '• Linguagens & Backend: TypeScript, Node.js, Express, Python, FastAPI, Go (Golang), PocketBase, PostgreSQL.', type: 'output' },
+          { text: '• Frontend: React 19, Vite, Tailwind CSS, Redux, TanStack Router/Query.', type: 'output' },
+          { text: '• IA & Fluxos Agênticos: MCP, AI Agents, CrewAI, RAG, Spec-Driven Dev, Quality Gates, Power Apps/Automate.', type: 'output' },
+          { text: '• IoT & DevOps: Industrial IoT, MQTT (Mosquitto), WebSockets, Docker, k3s, Drone CI, Gitea, Nginx, Portainer, Linux.', type: 'output' }
         );
         break;
 
       case 'education':
         newHistory.push(
           { text: 'FORMAÇÃO ACADÊMICA & MENTORIA:', type: 'accent' },
-          { text: '🎓 Pós-Graduação em Arquitetura de Software - FACUMINAS (Em andamento)', type: 'output' },
-          { text: '🎓 Graduação em Tecnologia - Fatec Americana', type: 'output' },
-          { text: '👥 Mentoria Técnica: Liderança e formação de novos desenvolvedores na Romi.', type: 'output' }
+          { text: '🎓 Pós-graduação em Arquitetura de Software — Instituto Faculeste (Ago 2026 – Atual)', type: 'output' },
+          { text: '🎓 Tecnólogo em Tecnologia da Informação — FATEC Americana (2012 – 2016)', type: 'output' },
+          { text: '🎓 Técnico em Informática — ETEC Polivalente de Americana (2010 – 2011)', type: 'output' },
+          { text: '👥 Mentoria Técnica: Mentoria de 4 desenvolvedores e estagiários, Code Reviews e webinars de IA.', type: 'output' }
         );
         break;
 
       case 'projects':
         newHistory.push(
-          { text: 'CASES PRINCIPAIS:', type: 'accent' },
-          { text: '1. Monitoramento Industrial Romi (IoT & MQTT)', type: 'output' },
-          { text: '2. Reengenharia de Performance Legada (80% Redução de Carga)', type: 'output' },
-          { text: '3. Solução SaaS Multi-Tenant & Assistentes IA', type: 'output' }
+          { text: 'PROJETOS EM DESTAQUE:', type: 'accent' },
+          { text: '1. Synfrac — Plataforma Developer & Deployment AI-Native (MCP, Quality Gates, CI/CD, Go/TS/Python)', type: 'output' },
+          { text: '2. Pulse Industrial IoT — Telemetria em 100+ CNCs (99,9% uptime, -83% carga, CI/CD zero-downtime)', type: 'output' },
+          { text: '3. AI Image Authenticity & Forensics Analyzer — 95% de precisão (ELA, ML, LLM e CrewAI)', type: 'output' }
         );
         break;
 
@@ -106,7 +108,8 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
         newHistory.push(
           { text: 'CANAIS DE CONTATO:', type: 'accent' },
           { text: '✉️ E-mail: diego.amador@outlook.com', type: 'output' },
-          { text: '💼 LinkedIn: https://linkedin.com/in/diego-amador-2305', type: 'output' }
+          { text: '💼 LinkedIn: https://linkedin.com/in/diego-amador-2305', type: 'output' },
+          { text: '🐙 GitHub: https://github.com/DI3G0Amador', type: 'output' }
         );
         break;
 
@@ -146,7 +149,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({ isOpen
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#1f202b] border-b border-[#363847] select-none">
           <div className="flex items-center gap-2 text-xs text-[#50fa7b] font-bold">
             <TerminalIcon size={16} />
-            <span>diego-amador@romi-architecture-cli:~</span>
+            <span>diego-amador@fullstack-ai-cli:~</span>
           </div>
           <button
             onClick={() => {

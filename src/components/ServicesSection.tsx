@@ -16,15 +16,15 @@ export const ServicesSection: React.FC = () => {
     {
       num: '01',
       badge: t('Para sua equipe construir', 'For your team to build'),
-      title: t('Blueprint Arquitetural & Documentação Executiva', 'Architectural Blueprint & Executive Documentation'),
+      title: t('Blueprint Arquitetural & Spec-Driven Dev', 'Architectural Blueprint & Spec-Driven Dev'),
       desc: t(
-        'Você já possui uma equipe de desenvolvimento, mas precisa de direção técnica sênior para estruturar a base com solidez e segurança.',
-        'You already have a development team, but need senior technical direction to establish a robust and secure architectural foundation.'
+        'Você já possui uma equipe de desenvolvimento, mas precisa de direção técnica sênior para estruturar a arquitetura, padrões de entrega e governança com IA.',
+        'You already have a development team, but need senior technical direction to establish solid architecture, delivery standards, and AI governance.'
       ),
       points: [
-        t('Desenho de arquitetura de microsserviços, APIs e modelagem de dados.', 'Microservices architecture design, APIs, and data modeling.'),
-        t('Documentação técnica detalhada, diagramas e especificações (Spec-Driven).', 'Comprehensive technical documentation, topology diagrams, and specs.'),
-        t('Controle de acessos, segurança de ponta a ponta e esteiras de CI/CD.', 'Access control (RLS/Auth), end-to-end security, and CI/CD pipelines.'),
+        t('Desenho de sistemas distribuídos, APIs e modelagem de dados.', 'Distributed systems design, APIs, and data modeling.'),
+        t('Spec-Driven Development, Quality Gates com IA e servidores MCP.', 'Spec-Driven Development, AI Quality Gates, and MCP servers.'),
+        t('Esteiras CI/CD on-premise zero-downtime (Docker, Gitea, Drone CI, Nginx, Portainer).', 'Zero-downtime on-premise CI/CD pipelines (Docker, Gitea, Drone CI, Nginx, Portainer).'),
       ],
       icon: Compass,
       color: '#8be9fd',
@@ -32,15 +32,15 @@ export const ServicesSection: React.FC = () => {
     {
       num: '02',
       badge: t('Construção ponta a ponta', 'End-to-end delivery'),
-      title: t('Desenvolvimento Completo da Aplicação', 'Full Application Development'),
+      title: t('Desenvolvimento Full Stack, IoT & IA', 'Full Stack, IoT & AI Engineering'),
       desc: t(
         'Você tem a ideia ou o desafio de negócio e quer um engenheiro experiente para transformá-la em software real pronto para produção.',
         'You have the vision or business challenge and need an experienced engineer to turn it into real, production-ready software.'
       ),
       points: [
-        t('Desenvolvimento Full Stack moderno com TypeScript, Node.js, React 19 e Python.', 'Modern Full Stack engineering with TypeScript, Node.js, React 19, and Python.'),
-        t('Comunicação em tempo real (MQTT / WebSockets), telemetria IoT ou integrações de IA.', 'Real-time telemetry (MQTT / WebSockets), IoT pipelines, or AI integrations.'),
-        t('Deploy conteinerizado com Docker, testes automatizados e monitoramento de uptime.', 'Containerized Docker deployments, automated tests, and uptime monitoring.'),
+        t('Desenvolvimento Full Stack com TypeScript, Node.js, React 19, Python e Go (Golang).', 'Full Stack engineering with TypeScript, Node.js, React 19, Python, and Go (Golang).'),
+        t('Telemetria Industrial IoT (MQTT/Mosquitto, WebSockets, agentes edge) e fluxos agênticos (MCP, CrewAI, RAG).', 'Industrial IoT telemetry (MQTT/Mosquitto, WebSockets, edge agents) and agentic workflows (MCP, CrewAI, RAG).'),
+        t('Deploy conteinerizado, observabilidade e alta disponibilidade em produção.', 'Containerized deployments, observability, and high availability in production.'),
       ],
       icon: Hammer,
       color: '#50fa7b',
@@ -50,13 +50,13 @@ export const ServicesSection: React.FC = () => {
       badge: t('Escalabilidade & Otimização', 'Scalability & Optimization'),
       title: t('Diagnóstico Técnico & Reengenharia de Performance', 'Technical Diagnostics & Performance Re-engineering'),
       desc: t(
-        'Seu sistema já existe, mas sofre com lentidão, falhas sob carga ou você não sabe como escalá-lo com segurança para mais usuários.',
-        'Your system is live, but suffers from latency, crashes under load, or lacks a clear path to scale securely for more users.'
+        'Seu sistema já existe, mas sofre com lentidão, infraestrutura legada onerosa ou falhas sob carga e precisa escalar com segurança.',
+        'Your system is live, but suffers from latency, costly legacy infrastructure, or crashes under load and needs a clear path to scale safely.'
       ),
       points: [
-        t('Auditoria e reengenharia de consultas de banco (histórico de 80% de redução na latência).', 'Database query re-engineering (proven 80% reduction in query latency).'),
-        t('Eliminação de gargalos críticos de infraestrutura e resolução de débitos técnicos.', 'Elimination of critical infrastructure bottlenecks and tech debt.'),
-        t('Refatoração para arquitetura resiliente com testes e alta disponibilidade.', 'Refactoring for resilient architecture with automated testing and high availability.'),
+        t('Profiling assistido por IA e reengenharia frontend/backend (histórico comprovado de 83% de redução no carregamento: 18s → 3s).', 'AI-assisted profiling and frontend/backend re-engineering (proven 83% load time reduction: 18s → 3s).'),
+        t('Migração de workloads legados (ex.: Cloud Foundry) para containers sem downtime.', 'Zero-downtime migration of legacy workloads (e.g., Cloud Foundry) to containerized infrastructure.'),
+        t('Eliminação de gargalos, resiliência em rede instável e otimização de custos de nuvem.', 'Bottleneck elimination, resilience on unstable networks, and cloud cost optimization.'),
       ],
       icon: Gauge,
       color: '#ffb86c',

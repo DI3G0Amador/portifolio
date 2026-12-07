@@ -11,15 +11,13 @@ import {
   Layers, 
   Cpu, 
   Globe, 
-  Briefcase, 
-  MessageCircle, 
   CheckCircle2, 
   Terminal,
   ArrowUpRight,
   ShieldCheck,
   Sparkles
 } from 'lucide-react';
-import { LinkedinIcon } from './Icons';
+import { LinkedinIcon, GithubIcon } from './Icons';
 import { soundFx } from '../utils/audio';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -43,11 +41,11 @@ export const ContactSection: React.FC = () => {
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
 
   const categories = [
-    { id: 'backend', label: t('Backend & Microsserviços', 'Backend & Microservices'), icon: Layers },
-    { id: 'iot', label: t('IoT & Telemetria', 'IoT & Telemetry'), icon: Cpu },
+    { id: 'backend', label: t('Backend & Go/Node', 'Backend & Go/Node'), icon: Layers },
+    { id: 'iot', label: t('Industrial IoT & Telemetria', 'Industrial IoT & Telemetry'), icon: Cpu },
+    { id: 'ai', label: t('IA & Fluxos Agênticos (MCP)', 'AI & Agentic Workflows (MCP)'), icon: Sparkles },
     { id: 'saas', label: t('Web Apps & SaaS', 'Web Apps & SaaS'), icon: Globe },
-    { id: 'arch', label: t('Arquitetura & Otimização', 'Architecture & Optimization'), icon: Sparkles },
-    { id: 'consulting', label: t('Consultoria / Parcerias', 'Consulting / Partnerships'), icon: Briefcase },
+    { id: 'arch', label: t('Arquitetura & Performance', 'Architecture & Performance'), icon: Terminal },
   ];
 
   const timelines = [
@@ -104,15 +102,16 @@ export const ContactSection: React.FC = () => {
     }, 1400);
   };
 
-  const handleOpenWhatsApp = () => {
-    soundFx.playExecute();
+  const getMailtoHref = () => {
     const selectedScopeObj = categories.find((c) => c.id === formData.projectScope);
     const scopeLabel = selectedScopeObj ? selectedScopeObj.label : 'Projeto de Software';
-    const textMsg = lang === 'pt'
-      ? `Olá Diego! Vim pelo seu portfólio.\n\n*Nome/Empresa:* ${formData.name || 'Não informado'}\n*E-mail:* ${formData.email || 'Não informado'}\n*Área de Interesse:* ${scopeLabel}\n*Mensagem:* ${formData.message || 'Gostaria de conversar sobre um projeto.'}`
-      : `Hello Diego! I found your portfolio.\n\n*Name/Company:* ${formData.name || 'Not provided'}\n*Email:* ${formData.email || 'Not provided'}\n*Area of Interest:* ${scopeLabel}\n*Message:* ${formData.message || 'I would like to discuss a project.'}`;
-    const url = `https://wa.me/?text=${encodeURIComponent(textMsg)}`;
-    window.open(url, '_blank');
+    const subject = lang === 'pt'
+      ? `[Portfólio] ${scopeLabel} — ${formData.name || 'Novo Contato'}`
+      : `[Portfolio] ${scopeLabel} — ${formData.name || 'New Inquiry'}`;
+    const body = lang === 'pt'
+      ? `Olá Diego,\n\nVim pelo seu portfólio.\n\nNome/Empresa: ${formData.name || 'Não informado'}\nE-mail: ${formData.email || 'Não informado'}\nTelefone/Canal: ${formData.phone || 'Não informado'}\nÁrea de Interesse: ${scopeLabel}\nPrevisão: ${formData.timeline}\n\nMensagem:\n${formData.message || 'Gostaria de conversar sobre um projeto.'}`
+      : `Hello Diego,\n\nI found your portfolio.\n\nName/Company: ${formData.name || 'Not provided'}\nEmail: ${formData.email || 'Not provided'}\nPhone/Contact: ${formData.phone || 'Not provided'}\nArea of Interest: ${scopeLabel}\nTimeline: ${formData.timeline}\n\nMessage:\n${formData.message || 'I would like to discuss a project.'}`;
+    return `mailto:diego.amador@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const handleResetForm = () => {
@@ -137,7 +136,7 @@ export const ContactSection: React.FC = () => {
         {/* Section Header */}
         <div className="section-header mb-6">
           <div className="flex flex-wrap items-center gap-3 mb-2">
-            <span className="section-label">{t('07 / CONTATO & CONEXÃO', '07 / CONTACT & CONNECT')}</span>
+            <span className="section-label">{t('06 / CONTATO & CONEXÃO', '06 / CONTACT & CONNECT')}</span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#50fa7b]/10 border border-[#50fa7b]/25 text-[#50fa7b] text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-[#50fa7b] animate-pulse" />
               {t('Disponível para novos projetos & consultorias', 'Available for new projects & consulting')}
@@ -188,17 +187,19 @@ export const ContactSection: React.FC = () => {
             <ArrowUpRight size={14} className="text-[#8085a2]" />
           </a>
 
-          {/* WhatsApp Direct Option */}
-          <button
-            type="button"
-            onClick={handleOpenWhatsApp}
+          {/* GitHub Direct */}
+          <a
+            href="https://github.com/DI3G0Amador"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => soundFx.playExecute()}
             onMouseEnter={() => soundFx.playHover()}
-            className="flex items-center gap-2 bg-[#50fa7b]/10 hover:bg-[#50fa7b] border border-[#50fa7b]/30 hover:border-[#50fa7b] text-[#50fa7b] hover:text-[#13141c] rounded-lg px-4 py-2.5 transition-all cursor-pointer font-semibold shadow-[0_0_12px_rgba(80,250,123,0.12)] hover:shadow-[0_0_20px_rgba(80,250,123,0.4)]"
+            className="flex items-center gap-2 bg-[#1c1d28] hover:bg-[#222433] border border-[#35384a] hover:border-[#50fa7b]/60 text-[#f8f8f2] hover:text-[#50fa7b] rounded-lg px-4 py-2.5 transition-all no-underline font-medium"
           >
-            <MessageCircle size={15} />
-            <span>{t('Conversar no WhatsApp', 'Chat on WhatsApp')}</span>
-            <ArrowUpRight size={14} />
-          </button>
+            <GithubIcon size={15} className="text-[#50fa7b]" />
+            <span>github.com/DI3G0Amador</span>
+            <ArrowUpRight size={14} className="text-[#8085a2]" />
+          </a>
 
           {/* SLA Pill */}
           <div className="flex items-center gap-1.5 text-[#8085a2] ml-auto">
@@ -264,14 +265,14 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-[#35384a] flex flex-col sm:flex-row items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleOpenWhatsApp}
-                    className="w-full sm:flex-1 py-3 px-4 rounded-lg bg-[#50fa7b] text-[#13141c] hover:bg-[#69ff91] font-mono font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-[0_0_20px_rgba(80,250,123,0.3)]"
+                  <a
+                    href={getMailtoHref()}
+                    onClick={() => soundFx.playExecute()}
+                    className="w-full sm:flex-1 py-3 px-4 rounded-lg bg-[#50fa7b] text-[#13141c] hover:bg-[#69ff91] font-mono font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-[0_0_20px_rgba(80,250,123,0.3)] no-underline"
                   >
-                    <MessageCircle size={16} />
-                    <span>{t('Confirmar no WhatsApp', 'Confirm on WhatsApp')}</span>
-                  </button>
+                    <Mail size={16} />
+                    <span>{t('Enviar por E-mail', 'Send via Email')}</span>
+                  </a>
 
                   <button
                     type="button"

@@ -8,11 +8,11 @@ export const TopMarquee: React.FC = () => {
     <span className="ticker-segment">
       {lang === 'pt' ? (
         <>
-          Otimização de Performance 80% <strong>✦</strong> TypeScript & Python <strong>✦</strong> Sistemas de IA <strong>✦</strong> Infraestrutura que Escala <strong>✦</strong> Romi Squad IoT <strong>✦</strong>
+          83% Menos Carga (18s → 3s) <strong>✦</strong> TypeScript · Node.js · React · Python · Go <strong>✦</strong> MCP & AI Agents <strong>✦</strong> 99,9% Uptime · 100+ Máquinas CNC <strong>✦</strong> CI/CD Zero-Downtime <strong>✦</strong> 15+ Anos em Tecnologia <strong>✦</strong>
         </>
       ) : (
         <>
-          80% Latency Reduction <strong>✦</strong> TypeScript & Python <strong>✦</strong> AI Systems <strong>✦</strong> Scalable Infrastructure <strong>✦</strong> Romi IoT Squad <strong>✦</strong>
+          83% Faster Load (18s → 3s) <strong>✦</strong> TypeScript · Node.js · React · Python · Go <strong>✦</strong> MCP & AI Agents <strong>✦</strong> 99.9% Uptime · 100+ CNC Machines <strong>✦</strong> Zero-Downtime CI/CD <strong>✦</strong> 15+ Years in Tech <strong>✦</strong>
         </>
       )}
     </span>

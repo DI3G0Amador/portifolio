@@ -8,52 +8,52 @@ export const TechStackGrid: React.FC = () => {
 
   const skillGroups = [
     {
-      title: t('Linguagens', 'Languages'),
+      title: t('Linguagens & Backend', 'Languages & Backend'),
       icon: Code2,
       color: '#8be9fd',
-      skills: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'HTML5', 'CSS3'],
-    },
-    {
-      title: t('Backend & APIs', 'Backend & APIs'),
-      icon: Server,
-      color: '#50fa7b',
-      skills: ['Node.js', 'FastAPI', 'Express', 'RESTful APIs', t('Microsserviços', 'Microservices'), t('Arquitetura Backend', 'Backend Architecture')],
+      skills: ['TypeScript', 'Node.js', 'Express', 'Python', 'FastAPI', 'Go (Golang)', 'REST APIs'],
     },
     {
       title: t('Frontend & UI', 'Frontend & UI'),
       icon: Layout,
       color: '#ffb86c',
-      skills: ['React 19', 'Next.js', 'Vite', 'Tailwind CSS', 'Redux', 'Context API', 'PWAs'],
+      skills: ['React 19', 'Vite', 'Tailwind CSS', 'Redux', 'TanStack Router/Query', 'HTML5 / CSS3'],
+    },
+    {
+      title: t('IA & Fluxos Agênticos', 'AI & Agentic Workflows'),
+      icon: Brain,
+      color: '#f1fa8c',
+      skills: ['Model Context Protocol (MCP)', 'AI Agents', 'CrewAI', 'RAG', 'Spec-Driven Dev', 'Quality Gates', 'AI Enablement'],
     },
     {
       title: t('Bancos de Dados', 'Databases & Storage'),
       icon: Database,
       color: '#bd93f9',
-      skills: ['PostgreSQL', 'Supabase (RLS & Auth)', 'PocketBase', 'Redis', t('Modelagem SQL', 'SQL Data Modeling')],
+      skills: ['PostgreSQL', 'PocketBase', 'Supabase (RLS)', 'SQL', 'Oracle ERP'],
     },
     {
       title: t('IoT & Tempo Real', 'IoT & Real-Time'),
       icon: Radio,
       color: '#ff79c6',
-      skills: ['MQTT Broker', 'WebSockets', 'Socket.io', t('Telemetria Industrial', 'Industrial Telemetry'), t('Aquisição de Sensores', 'Sensor Data Acquisition')],
+      skills: ['Industrial IoT', 'MQTT (Mosquitto)', 'WebSockets', 'Edge Agents', t('Sistemas Distribuídos', 'Distributed Systems')],
     },
     {
-      title: t('DevOps & Infraestrutura', 'DevOps & Infrastructure'),
+      title: t('DevOps & CI/CD', 'DevOps & CI/CD'),
       icon: Terminal,
       color: '#8be9fd',
-      skills: ['Docker', 'Docker Compose', 'Linux (Pop!_OS / Ubuntu)', 'Git', 'GitHub Actions', 'CI/CD'],
+      skills: ['Docker & Compose', 'Kubernetes (k3s)', 'Drone CI', 'Gitea', 'Nginx', 'Portainer', 'Linux'],
     },
     {
-      title: t('Testes & Qualidade', 'Testing & QA'),
+      title: t('Automação Corporativa', 'Enterprise Automation'),
+      icon: Server,
+      color: '#50fa7b',
+      skills: ['Power Apps', 'Power Automate', 'CI/CD Zero-Downtime', t('Provisionamento', 'Provisioning')],
+    },
+    {
+      title: t('Engenharia & Qualidade', 'Engineering & QA'),
       icon: TestTube2,
       color: '#50fa7b',
-      skills: ['TDD (Test-Driven Dev)', 'Vitest', t('Testes Unitários', 'Unit Tests'), t('Testes de Integração', 'Integration Tests'), 'Code Review'],
-    },
-    {
-      title: t('IA & Metodologias', 'AI & Methodologies'),
-      icon: Brain,
-      color: '#f1fa8c',
-      skills: ['OpenAI API', 'Gemini API', 'Prompt Engineering', 'Lean Six Sigma (Green Belt)', 'Spec-Driven Dev'],
+      skills: ['Code Review', t('Mentoria Técnica', 'Tech Mentorship'), 'AI Profiling', 'Canary Checks', t('Observabilidade', 'Observability')],
     },
   ];
 

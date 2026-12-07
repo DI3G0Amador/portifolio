@@ -8,97 +8,84 @@ export const ExperienceTimeline: React.FC = () => {
 
   const experiences = [
     {
-      role: t('Desenvolvedor Full Stack (Pleno)', 'Full Stack Software Engineer (Mid-Level)'),
+      role: t('Full Stack Software Engineer', 'Full Stack Software Engineer'),
       company: 'ROMI S.A.',
-      squad: t('Squad de Monitoramento Industrial e Telemetria de Máquinas', 'Industrial Monitoring & Machine Telemetry Squad'),
+      squad: t('Plataforma Pulse (Industrial IoT)', 'Pulse Platform (Industrial IoT)'),
       location: 'Santa Bárbara d\'Oeste, SP',
-      period: t('2026 - Presente', '2026 - Present'),
+      period: t('Abr 2026 – Atual', 'Apr 2026 – Present'),
       isCurrent: true,
       highlights: lang === 'pt' ? [
-        'Condução da migração da camada de comunicação em tempo real de Socket.io para arquitetura MQTT broker, assegurando 99,9% de disponibilidade em mais de 100 máquinas conectadas e aumentando a vazão de telemetria.',
-        'Desenvolvimento de interfaces reativas e modulares em React 19, TypeScript e Tailwind CSS, atendendo mais de 50 operadores de fábrica com respostas em tempo real.',
-        'Desenvolvimento de motor de recomendação inteligente baseado em dados de máquinas e automação de fluxos de consulta e download de faturas/boletos.',
-        'Aplicação de Spec-Driven Development e ferramentas de IA para aceleração de entregas com rigor técnico em code reviews e consistência arquitetural.',
+        'Liderança técnica e arquitetural da plataforma de monitoramento Industrial IoT (Pulse), sustentando 99,9% de disponibilidade na telemetria de 100+ máquinas-ferramenta CNC ativas.',
+        'Reengenharia do agente edge IoT em Node.js: substituição de pipeline linear sem logs por execução paralela observável, migração de Socket.IO para MQTT (Mosquitto) e fila em RAM com envio em lote (1 min / limite de tamanho), reduzindo requisições HTTPS à nuvem e eliminando perdas em rede fabril.',
+        'Modernização de frontend (repaginação de telas, migração Bootstrap → Tailwind CSS e estado com Redux em React 19/Vite) com profiling assistido por IA, reduzindo o carregamento completo de 18s para 3s (83% de ganho).',
+        'Arquitetura CI/CD e migração de Cloud Foundry para infraestrutura containerizada on-premise sem downtime (Docker Compose, Gitea com aprovações, Drone CI, Nginx e Portainer) e serviços em Go (Golang) para modernização e otimização de custos.',
+        'Padronização de Spec-Driven Development e Quality Gates com IA (+30% de velocidade de entrega), entrega de emissão instantânea de 2ª via de boletos (+10% de acessos), relatórios semanais de máquinas e apresentação da plataforma a clientes na FEIMEC.',
       ] : [
-        'Spearheaded the real-time communication migration from Socket.io to MQTT broker architecture, ensuring 99.9% uptime across 100+ connected industrial machines and boosting telemetry throughput.',
-        'Architected responsive, component-driven interfaces using React 19, TypeScript, and Tailwind CSS, serving 50+ manufacturing operators with sub-second feedback loops.',
-        'Engineered an AI-driven smart recommendation engine for machine telemetry data and automated financial invoice lookup workflows, reducing operational friction.',
-        'Applied Spec-Driven Development and leveraged AI coding tools to accelerate feature iteration while conducting rigorous code reviews and maintaining architectural consistency.',
+        'Led technical and architectural evolution of the Pulse Industrial IoT monitoring platform, sustaining 99.9% telemetry uptime across 100+ active heavy-machinery CNC units.',
+        'Re-engineered the Node.js IoT edge agent from a fragile linear script into a parallel, fully observable pipeline; migrated Socket.IO to MQTT (Mosquitto) and implemented an in-memory RAM batching queue (1-min window / size cap), cutting cloud HTTPS request load and preventing factory-network dropouts.',
+        'Modernized frontend architecture (screen redesigns, Bootstrap-to-Tailwind CSS migration, and Redux state management on React 19/Vite) with AI-assisted profiling, slashing load time from 18s to 3s (83% reduction).',
+        'Migrated legacy workloads from Cloud Foundry to zero-downtime containerized on-premise infrastructure (Docker Compose, Gitea approval pipelines, Drone CI, Nginx, Portainer) and built Go (Golang) services for infrastructure modernization and cost optimization.',
+        'Standardized Spec-Driven Development and AI quality gates (+30% delivery velocity), shipped instant PDF invoice retrieval (+10% platform traffic) and weekly machine reports, and presented the platform to clients at FEIMEC.',
       ],
-      technologies: ['TypeScript', 'Node.js', 'React 19', 'Tailwind CSS', 'MQTT', 'Socket.io', 'PostgreSQL', 'Docker', 'Linux', 'AI APIs'],
+      technologies: ['TypeScript', 'Node.js', 'React 19', 'Vite', 'Tailwind CSS', 'Redux', 'Go (Golang)', 'MQTT (Mosquitto)', 'Docker', 'Drone CI', 'Gitea', 'Nginx', 'Portainer'],
     },
     {
-      role: t('Analista de TI (Squad de Desenvolvimento)', 'IT Analyst (Software Development Squad)'),
+      role: t('Systems Automation & AI Specialist', 'Systems Automation & AI Specialist'),
       company: 'ROMI S.A.',
-      squad: t('Equipe Ágil de Engenharia de Software', 'Agile Software Engineering Team'),
+      squad: t('IA Generativa & Automação Corporativa', 'Generative AI & Corporate Automation'),
       location: 'Santa Bárbara d\'Oeste, SP',
-      period: '2024 - 2026',
+      period: t('Abr 2024 – Abr 2026', 'Apr 2024 – Apr 2026'),
       highlights: lang === 'pt' ? [
-        'Refatoração de serviços backend e consultas de banco no sistema corporativo de relatórios, reduzindo o tempo de carregamento de 15s para 3s (ganho de 80% de eficiência).',
-        'Padronização do ambiente on-premise com Docker, Docker Compose e pipelines automatizados, eliminando erros manuais de deploy.',
-        'Introdução de testes automatizados (TDD/Vitest), mentoria técnica de estagiários e novos membros, e condução de code reviews semanais.',
+        'Pioneirismo em IA generativa na empresa: criação de chats departamentais (GPT), estudos de arquitetura RAG para base de conhecimento interna, webinars e treinamentos corporativos.',
+        'Desenvolvimento de aplicações internas com Power Apps e Power Automate eliminando gargalos manuais, conquistando convite executivo para o lab de produto IoT (Pulse) com React e Node.js.',
+        'Mentoria técnica de 4 desenvolvedores e estagiários (incluindo Redux e boas práticas), conduzindo Code Reviews semanais e automação de provisionamento de infraestrutura de suporte.',
       ] : [
-        'Refactored backend services and data queries in core reporting applications, reducing latency from 15s to 3s (80% improvement in load times).',
-        'Standardized on-premise containerized deployment workflows using Docker, Docker Compose, and automated pipelines, eliminating manual deployment errors.',
-        'Introduced automated testing practices (TDD/Vitest), mentored interns and junior engineers, and enforced weekly code reviews to reduce bug escapes.',
+        'Pioneered internal Generative AI adoption: built custom departmental GPT assistants, researched RAG architectures for corporate knowledge bases, and hosted company-wide AI webinars and training.',
+        'Developed internal applications with Microsoft Power Apps and Power Automate to eliminate manual bottlenecks, earning executive sponsorship to join the Pulse IoT startup-style product lab with React and Node.js.',
+        'Mentored 4 developers and interns (including Redux and clean architecture practices), led weekly code reviews, and automated workstation provisioning and fleet monitoring.',
       ],
-      technologies: ['Node.js', 'TypeScript', 'React', 'Docker', 'Docker Compose', 'Vitest', 'TDD', 'PostgreSQL', 'Git'],
+      technologies: ['Generative AI', 'RAG', 'Power Apps', 'Power Automate', 'React', 'Node.js', 'Redux', 'Code Review', t('Mentoria', 'Mentorship')],
     },
     {
-      role: t('Analista de Suporte Técnico (Nível 2)', 'Technical Support Analyst (Tier 2)'),
+      role: t('Analista de Suporte N2 & Operações de Data Center', 'Tier 2 IT Support & Data Center Operations'),
       company: 'ROMI S.A.',
-      squad: t('Operações de Infraestrutura e Sistemas', 'Infrastructure & Systems Operations'),
+      squad: t('Infraestrutura, Data Center & Operações', 'Infrastructure, Data Center & Operations'),
       location: 'Santa Bárbara d\'Oeste, SP',
-      period: '2021 - 2024',
+      period: t('Mai 2018 – Abr 2024', 'May 2018 – Apr 2024'),
       highlights: lang === 'pt' ? [
-        'Suporte técnico avançado (N2) a mais de 300 usuários, atuando como ponte técnica entre as áreas de negócio e as equipes de software/infraestrutura.',
-        'Aplicação de metodologia Lean Six Sigma (Green Belt) para análise de causa raiz, sustentando 99,8% de disponibilidade dos sistemas de produção.',
+        'Operação e monitoramento proativo de Data Center (40+ servidores), bancos de dados e logs de backup com 99,8% de disponibilidade, além de gestão de acessos (IAM) e suporte ao ERP Oracle.',
+        'Progressão por duas promoções (Suporte em Campo → Suporte Interno Nível 2) resolvendo incidentes complexos dentro do SLA e criando os primeiros treinamentos corporativos com avatares de IA da empresa.',
       ] : [
-        'Delivered Tier 2 technical support for 300+ industrial users, bridging communication between business units and software teams.',
-        'Applied Lean Six Sigma (Green Belt) methodologies for root cause analysis, sustaining 99.8% uptime for critical factory systems.',
+        'Managed 24/7 Data Center operations (40+ servers), database health, backup logs, and corporate access governance (IAM) with 99.8% uptime, while supporting Oracle ERP users and critical root-cause escalations.',
+        'Earned two internal promotions (Field Support → Tier 2 Internal Support), resolving complex incidents within SLAs and pioneering ROMI\'s first AI-avatar corporate training materials.',
       ],
-      technologies: ['Lean Six Sigma (Green Belt)', 'Infraestrutura de Rede', 'Gestão de Incidentes', 'Sistemas Operacionais'],
-    },
-    {
-      role: t('Operador de Datacenter', 'Datacenter Operator'),
-      company: 'ROMI S.A.',
-      squad: t('Operações de Datacenter', 'Data Center Operations'),
-      location: 'Santa Bárbara d\'Oeste, SP',
-      period: '2018 - 2021',
-      highlights: lang === 'pt' ? [
-        'Monitoramento proativo da saúde de mais de 40 servidores corporativos e execução de rotinas diárias automatizadas de backup e recuperação de desastres.',
-      ] : [
-        'Monitored health and uptime of 40+ corporate on-premise servers and executed automated backup and disaster recovery routines.',
-      ],
-      technologies: ['Servidores Linux', 'Rotinas de Backup', 'Monitoramento de Servidores', 'Datacenter'],
+      technologies: [t('Data Center (40+ Servidores)', 'Data Center (40+ Servers)'), 'Linux', 'Oracle ERP', 'IAM', 'Backup & DR', 'SLA / N2', t('Avatares de IA', 'AI Avatars')],
     },
     {
       role: t('Analista de Implantação de Sistemas', 'Systems Implementation Analyst'),
-      company: 'Sage',
+      company: t('Sage (antiga Folhamatic / atual AO3)', 'Sage (formerly Folhamatic / now AO3)'),
       location: 'Americana, SP',
-      period: '2014 - 2018',
+      period: t('Mar 2014 – Fev 2018', 'Mar 2014 – Feb 2018'),
       highlights: lang === 'pt' ? [
-        'Implantação ponta a ponta de sistemas de automação comercial e parametrização de regras de negócio para clientes.',
-        'Configuração e conformidade de módulos fiscais/financeiros de acordo com a legislação tributária brasileira.',
-        'Treinamento prático de usuários e consultoria técnica operacional.',
+        'Evolução de Suporte Nível 2 para implantação consultiva ponta a ponta de ERPs e sistemas fiscais/faturamento sob metas de entrega.',
+        'Diagnóstico de falhas em produção e reporte estruturado de bugs para o time de desenvolvimento.',
       ] : [
-        'End-to-end implementation of commercial automation software and business rules parameterization for clients.',
-        'Configuration and compliance setup for fiscal and financial modules adhering to Brazilian tax regulations.',
-        'Delivered hands-on user training and technical consulting to maximize software efficiency.',
+        'Progressed from Tier 2 Support to end-to-end ERP and Brazilian fiscal/billing systems implementation under delivery targets.',
+        'Diagnosed production issues and escalated structured bug reports to engineering.',
       ],
-      technologies: ['Implantação de Sistemas', 'Automação Comercial', 'Legislação Fiscal', 'Regras de Negócio'],
+      technologies: ['ERP', t('Sistemas Fiscais', 'Fiscal Systems'), t('Faturamento', 'Billing Systems'), t('Implantação Consultiva', 'Consultative Implementation'), t('Diagnóstico de Produção', 'Production Diagnostics')],
     },
     {
       role: t('Especialista em Suporte Técnico On-Site', 'On-Site Technical Support Specialist'),
-      company: 'Asystec Informatica',
+      company: 'Asystec Informática',
       location: 'Americana, SP',
-      period: '2011 - 2014',
+      period: '2011 – 2014',
       highlights: lang === 'pt' ? [
-        'Suporte técnico em campo para manutenção preventiva e corretiva de hardware, sistemas operacionais e redes locais corporativas.',
+        'Suporte técnico em campo para manutenção preventiva e corretiva de hardware, sistemas operacionais e redes locais corporativas, construindo a base prática de infraestrutura.',
       ] : [
-        'On-site technical support for preventative and corrective maintenance across hardware, software, and local networks.',
+        'On-site technical support for preventative and corrective maintenance across hardware, operating systems, and corporate local networks, establishing a strong infrastructure foundation.',
       ],
-      technologies: ['Manutenção de Hardware', 'Redes Locais', 'Sistemas Operacionais', 'Atendimento Técnico'],
+      technologies: ['Hardware', t('Redes Locais', 'Local Networks'), t('Sistemas Operacionais', 'Operating Systems'), t('Suporte On-Site', 'On-Site Support')],
     },
   ];
 
@@ -115,8 +102,8 @@ export const ExperienceTimeline: React.FC = () => {
           </h2>
           <p className="text-slate-400 text-sm font-sans mt-2 max-w-xl">
             {t(
-              'Mais de uma década de evolução prática: da base sólida em infraestrutura e operações até o desenvolvimento full stack e arquitetura de sistemas industriais.',
-              'Over a decade of hands-on evolution: from infrastructure and operations to full-stack engineering and industrial systems architecture.'
+              'Mais de 15 anos de evolução prática: de operações de Data Center e implantação de ERPs até produtos digitais, Industrial IoT e fluxos agênticos de IA.',
+              'Over 15 years of hands-on evolution: from Data Center operations and ERP implementations to digital products, Industrial IoT, and agentic AI workflows.'
             )}
           </p>
         </div>
@@ -218,7 +205,7 @@ export const ExperienceTimeline: React.FC = () => {
 
           <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
             <a
-              href="/diego_amador_curriculo_pt.html"
+              href="/Curriculo_Diego_Amador_PT-BR.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFx.playExecute()}
@@ -230,7 +217,7 @@ export const ExperienceTimeline: React.FC = () => {
             </a>
 
             <a
-              href="/diego_amador_curriculo_en.html"
+              href="/Resume_Diego_Amador_EN.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFx.playExecute()}

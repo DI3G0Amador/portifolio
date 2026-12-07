@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Cpu, Eye, Gamepad2 } from 'lucide-react';
+import { ArrowUpRight, Cpu, Eye, Workflow } from 'lucide-react';
 import { soundFx } from '../utils/audio';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -8,37 +8,37 @@ export const ProjectsShowcase: React.FC = () => {
 
   const projects = [
     {
-      id: 'explorai',
-      name: 'ExplorAI Forense',
-      category: 'AI & Computer Vision',
+      id: 'synfrac',
+      name: 'Synfrac',
+      category: t('AI-Native Platform · P&D', 'AI-Native Platform · R&D'),
       description: lang === 'pt'
-        ? 'Aplicação web para análise forense e detecção de imagens geradas por Inteligência Artificial, utilizando algoritmos de visão computacional e modelos de machine learning para perícia digital.'
-        : 'Web application for forensic analysis and AI-generated image detection, leveraging computer vision algorithms and machine learning models for digital forensics.',
-      stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Docker', 'Computer Vision'],
-      icon: Eye,
-      highlight: t('Detecção de Deepfakes & Visão Computacional', 'Deepfake Detection & Computer Vision'),
+        ? 'Plataforma conectando agentes de código de IA à infraestrutura cloud automatizada: servidores MCP customizados, quality gates pré-deploy (código, schema SQL, diff review), pipelines CI/CD com canary checks, diagnósticos de logs e rollbacks versionados.'
+        : 'Platform connecting AI coding agents to automated cloud infrastructure: custom MCP servers, pre-deploy quality gates (code, SQL schema, diff review), CI/CD pipelines with canary checks, container log diagnostics, and versioned rollbacks.',
+      stack: ['MCP', 'AI Agents', 'Go', 'TypeScript', 'Node.js', 'Python', 'Docker', 'CI/CD'],
+      icon: Workflow,
+      highlight: t('Servidores MCP · Quality Gates · CI/CD & Rollbacks', 'Custom MCP Servers · Quality Gates · CI/CD & Rollbacks'),
     },
     {
-      id: 'iot-pipeline',
-      name: 'Industrial IoT Telemetry Pipeline',
-      category: 'Industrial IoT & Real-Time',
+      id: 'pulse-iot',
+      name: 'Pulse Industrial IoT',
+      category: 'Industrial IoT & DevOps',
       description: lang === 'pt'
-        ? 'Arquitetura escalável de mensageria e telemetria industrial com migração de Socket.io para MQTT broker, sustentando 99,9% de disponibilidade em mais de 100 máquinas industriais conectadas.'
-        : 'Scalable messaging and telemetry architecture migrating from Socket.io to MQTT broker, maintaining 99.9% uptime across 100+ connected industrial machines.',
-      stack: ['Node.js', 'MQTT Broker', 'Socket.io', 'React 19', 'Docker', 'PostgreSQL'],
+        ? 'Evolução arquitetural da plataforma de monitoramento CNC da ROMI: reengenharia do agente edge em Node.js com execução paralela, MQTT (Mosquitto) e fila em RAM em lote, redução de 83% no carregamento web (18s → 3s) e esteira CI/CD on-premise zero-downtime.'
+        : 'Architectural evolution of ROMI\'s CNC monitoring platform: re-engineered Node.js edge agent with parallel execution, MQTT (Mosquitto) and in-memory RAM batching queue, 83% web load reduction (18s → 3s), and zero-downtime on-premise CI/CD.',
+      stack: ['TypeScript', 'Node.js', 'React 19', 'Redux', 'Go', 'MQTT', 'Docker', 'Drone CI'],
       icon: Cpu,
-      highlight: t('100+ Máquinas Conectadas em Tempo Real', '100+ Connected Industrial Machines'),
+      highlight: t('99,9% Uptime · 100+ Máquinas CNC · -83% Carga', '99.9% Uptime · 100+ CNC Machines · 83% Faster'),
     },
     {
-      id: 'crazy-hotel',
-      name: 'Crazy Hotel',
-      category: 'Full Stack / Real-Time Game',
+      id: 'ai-forensics',
+      name: 'AI Image Forensics (ExplorAI)',
+      category: 'AI Forensics & Multi-Agent',
       description: lang === 'pt'
-        ? 'Jogo multiplayer em tempo real baseado em dedução social, integrando sincronização de estado com WebSockets, autenticação, persistência em tempo real e arquitetura serverless.'
-        : 'Real-time multiplayer social deduction game featuring WebSocket state synchronization, secure authentication, real-time persistence, and serverless architecture.',
-      stack: ['React', 'TypeScript', 'Supabase (RLS)', 'Vercel', 'Tailwind CSS'],
-      icon: Gamepad2,
-      highlight: t('Multiplayer Real-Time & Serverless', 'Real-Time Multiplayer & Serverless'),
+        ? 'Sistema em Python de análise forense de imagens combinando Error Level Analysis (ELA), análise de variações de pixels, Machine Learning, LLM e validação multi-agente com CrewAI para detecção de imagens geradas por IA e adulterações.'
+        : 'Python image forensics and AI-detection system combining Error Level Analysis (ELA), pixel variation analysis, Machine Learning, LLMs, and multi-agent CrewAI validation for detecting AI-generated and tampered images.',
+      stack: ['Python', 'Machine Learning', 'ELA', 'CrewAI', 'Agentic Workflows', 'LLMs'],
+      icon: Eye,
+      highlight: t('95% de Precisão · ELA + ML + CrewAI', '95% Accuracy · ELA + ML + CrewAI'),
     },
   ];
 
